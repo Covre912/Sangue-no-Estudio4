@@ -12,7 +12,8 @@ import {
     getCharacterRoleType,
     analyzeHeadToHead,
     calculateCharacterElo,
-    getCharacterScriptBreakdown
+    getCharacterScriptBreakdown,
+    calculatePlayerStreaks
 } from './analytics.js';
 
 // ==========================================
@@ -521,6 +522,31 @@ function updatePlayerTab() {
     document.getElementById('player-evil-games').textContent = `${stats.evil_games} games`;
     document.getElementById('player-total-games').textContent = stats.games;
 
+
+    // Update overall streaks using ALL games, ignoring active filters.
+    const streaks = calculatePlayerStreaks(allGames, playerName);
+
+    const currentStreakElement = document.getElementById('player-current-streak');
+    const maxWinsElement = document.getElementById('player-max-win-streak');
+    const maxLossesElement = document.getElementById('player-max-loss-streak');
+
+    let currentStreakText = 'No recorded streak';
+
+    if (streaks.currentType === 'win') {
+        currentStreakText = `${streaks.currentLength} consecutive wins`;
+    } else if (streaks.currentType === 'loss') {
+        currentStreakText = `${streaks.currentLength} consecutive losses`;
+    }
+
+    currentStreakElement.textContent = currentStreakText;
+    currentStreakElement.className =
+        streaks.currentType === 'win' ? 'streak-win' :
+        streaks.currentType === 'loss' ? 'streak-loss' : '';
+
+    maxWinsElement.textContent = streaks.maxWins;
+    maxLossesElement.textContent = streaks.maxLosses;
+
+    
     // Update per-script breakdown
     updatePlayerScriptsTable(stats);
 
