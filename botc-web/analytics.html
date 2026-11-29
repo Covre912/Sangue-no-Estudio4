@@ -230,6 +230,39 @@
                         </div>
                     </div>
 
+                    <div class="player-streaks">
+                        <h3>Win / Loss Streaks</h3>
+
+                        <div class="streak-cards">
+                            <div class="streak-card">
+                                <div class="streak-label">Current Streak</div>
+                                <div class="streak-value" id="player-current-streak">
+                                    No recorded streak
+                                </div>
+                            </div>
+
+                            <div class="streak-card">
+                                <div class="streak-label">Longest Winning Streak</div>
+                                <div class="streak-value streak-win" id="player-max-win-streak">
+                                    0
+                                </div>
+                                <div class="streak-detail">consecutive wins</div>
+                            </div>
+
+                            <div class="streak-card">
+                                <div class="streak-label">Longest Losing Streak</div>
+                                <div class="streak-value streak-loss" id="player-max-loss-streak">
+                                    0
+                                </div>
+                                <div class="streak-detail">consecutive losses</div>
+                            </div>
+                        </div>
+
+                        <p class="streak-note">
+                            Based on all recorded games, regardless of the active filters.
+                        </p>
+                    </div>
+
                     <h3>Per-Script Breakdown</h3>
                     <div class="table-container">
                         <table class="analytics-table" id="player-scripts-table">
