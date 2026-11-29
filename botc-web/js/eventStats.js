@@ -114,7 +114,7 @@ function updatePlayerPanel() {
   }
 
   grid.innerHTML = [
-    ['Executions survived? No — executions that killed', s.executions],
+    ['Successful executions', s.executions],,
     ['Deaths by Demon', s.demonDeaths],
     ['Other deaths', s.otherDeaths],
     ['Total recorded deaths', s.deaths],
