@@ -911,3 +911,68 @@
 #storytellers-body tr:hover {
     background: rgba(var(--accent-rgb), 0.1);
 }
+
+
+/* ==========================================
+   PLAYER WIN / LOSS STREAKS
+   ========================================== */
+
+.player-streaks {
+    margin-top: 1.5rem;
+}
+
+.player-streaks h3 {
+    margin-bottom: 1rem;
+}
+
+.streak-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.streak-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem;
+    text-align: center;
+}
+
+.streak-label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+}
+
+.streak-value {
+    color: var(--text-primary);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.streak-win {
+    color: var(--good);
+}
+
+.streak-loss {
+    color: var(--evil);
+}
+
+.streak-detail {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+}
+
+.streak-note {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-top: 0.75rem;
+}
+
+@media (max-width: 768px) {
+    .streak-cards {
+        grid-template-columns: 1fr;
+    }
+}
