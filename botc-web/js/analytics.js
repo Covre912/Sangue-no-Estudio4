@@ -1099,3 +1099,84 @@ export function calculatePlayerStreaks(games, playerName) {
         maxLosses
     };
 }
+
+/**
+ * Calculate the all-time longest winning and losing streaks for each player.
+ * Games are processed in ascending game_id order.
+ */
+export function calculateStreakRankings(games) {
+    const sortedGames = [...games].sort(
+        (a, b) => a.game_id - b.game_id
+    );
+
+    const players = {};
+
+    for (const game of sortedGames) {
+        for (const player of (game.players || [])) {
+            const name = (player.name || '').trim();
+
+            if (!name || !['Good', 'Evil'].includes(player.team)) {
+                continue;
+            }
+
+            if (!players[name]) {
+                players[name] = {
+                    name,
+                    currentType: null,
+                    currentLength: 0,
+                    maxWins: 0,
+                    maxLosses: 0
+                };
+            }
+
+            const stats = players[name];
+            const result = player.team === game.winning_team
+                ? 'win'
+                : 'loss';
+
+            if (result === stats.currentType) {
+                stats.currentLength++;
+            } else {
+                stats.currentType = result;
+                stats.currentLength = 1;
+            }
+
+            if (result === 'win') {
+                stats.maxWins = Math.max(
+                    stats.maxWins,
+                    stats.currentLength
+                );
+            } else {
+                stats.maxLosses = Math.max(
+                    stats.maxLosses,
+                    stats.currentLength
+                );
+            }
+        }
+    }
+
+    const allPlayers = Object.values(players);
+
+    const bestWinStreak = Math.max(
+        0,
+        ...allPlayers.map(p => p.maxWins)
+    );
+
+    const bestLoseStreak = Math.max(
+        0,
+        ...allPlayers.map(p => p.maxLosses)
+    );
+
+    return {
+        bestWinStreak,
+        bestLoseStreak,
+
+        winLeaders: allPlayers
+            .filter(p => p.maxWins === bestWinStreak && bestWinStreak > 0)
+            .sort((a, b) => a.name.localeCompare(b.name)),
+
+        loseLeaders: allPlayers
+            .filter(p => p.maxLosses === bestLoseStreak && bestLoseStreak > 0)
+            .sort((a, b) => a.name.localeCompare(b.name))
+    };
+}
