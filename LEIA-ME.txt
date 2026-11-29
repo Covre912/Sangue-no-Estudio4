@@ -1,18 +1,35 @@
-PATCH — EVENTOS POR PARTIDA (Blood on the Clocktower)
+# Add-on: estatísticas de eventos e rankings
 
-Este pacote contém os arquivos para adicionar o registro manual de eventos ao Game Archive.
-Ele foi montado a partir dos arquivos atualmente publicados no repositório felps314/Sangue-no-Estudio4 e preserva o fluxo existente de resumos.
+Este pacote adiciona:
+- estatísticas de execuções que mataram, mortes pelo Demônio, outras mortes e ressurreições no perfil do jogador da aba Players;
+- uma nova aba **Event Rankings** com rankings individuais;
+- ranking de sobrevivência estimada, exigindo pelo menos 3 partidas com eventos registrados.
 
-1. No Supabase, abra SQL Editor e execute setup/game-events.sql.
-2. No GitHub, substitua botc-web/js/gameHistory.js pelo arquivo deste pacote.
-3. Adicione botc-web/js/gameEvents.js no mesmo diretório.
-4. Faça commit e aguarde o GitHub Pages publicar.
-5. Abra o Game Archive, faça Ctrl+Shift+R e clique em Enter edit code.
-6. Use o código de edição. Cada partida terá o botão Add event.
+## Arquivos
+- `botc-web/js/eventStats.js` — novo módulo
+- `botc-web/css/event-stats.css` — estilos
 
-Tipos de evento:
-- Successful execution: execução que efetivamente matou o jogador.
-- Other death: morte por Demônio, habilidade ou outra causa.
-- Resurrection: ressurreição, registrada separadamente.
+## Instalação
+1. Copie `eventStats.js` para `botc-web/js/`.
+2. Copie `event-stats.css` para `botc-web/css/`.
+3. Em `botc-web/analytics.html`, adicione no `<head>`, depois de `analytics.css`:
+   `<link rel="stylesheet" href="css/event-stats.css">`
+4. No fim de `analytics.html`, depois da linha que carrega `js/analyticsApp.js`, adicione:
+   `<script type="module" src="js/eventStats.js"></script>`
+5. Faça commit/push e recarregue com Ctrl+Shift+R.
 
-Observação: este primeiro módulo registra e lista eventos. As estatísticas agregadas e a retrospectiva anual serão uma etapa seguinte. Para editar um evento já salvo, exclua-o e registre novamente.
+## Pré-requisitos
+- A tabela `game_events` já deve existir no Supabase.
+- `botc-web/js/gameEvents.js` deve exportar `fetchGameEvents(gameId)`.
+- Os eventos precisam estar registrados na tabela `game_events`.
+
+## Observações importantes sobre as métricas
+- Execuções contam somente quando o evento `execution` foi registrado (execuções que efetivamente mataram).
+- Mortes pelo Demônio são `event_type = death` e `cause = demon`.
+- Outras mortes são `event_type = death` com `cause = ability` ou `other`.
+- Ressurreições são `event_type = resurrection`.
+- Para evitar considerar partidas antigas sem nenhum evento como sobrevivência confirmada, a taxa de sobrevivência usa somente partidas que tenham pelo menos um evento registrado. Isso ainda pressupõe que os eventos daquela partida foram todos lançados. Se o registro estiver incompleto, a taxa pode ficar incorreta.
+- A taxa de sobrevivência usa o último evento de morte/ressurreição por jogador, ordenado por turno e fase. Partidas com menos de 3 jogos rastreados não entram no ranking de sobrevivência.
+
+## Segurança
+Este add-on apenas lê eventos. Antes de liberar o registro de eventos para outras pessoas, corrija as políticas de INSERT/DELETE da tabela no Supabase: validação feita apenas no JavaScript do navegador pode ser contornada. Não execute SQL com políticas públicas de escrita sem proteger as operações no servidor.

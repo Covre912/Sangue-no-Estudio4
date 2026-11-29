@@ -1,0 +1,20 @@
+/* Event statistics add-on */
+.event-stats-panel { margin: 1.5rem 0 2rem; }
+.event-stats-note, .event-ranking-card > p, .event-rankings-intro p {
+  color: var(--text-secondary); font-size: .9rem; line-height: 1.5;
+}
+.event-stat-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: .8rem; margin-top: 1rem;
+}
+.event-stat-card, .event-ranking-card {
+  background: var(--bg-secondary); border: 1px solid var(--border-color);
+  border-radius: 8px; padding: 1rem;
+}
+.event-stat-value { font-size: 1.8rem; font-weight: 700; text-align: center; }
+.event-stat-label { color: var(--text-secondary); font-size: .85rem; text-align: center; margin-top: .35rem; }
+.event-rankings-intro { margin-bottom: 1.2rem; }
+.event-rankings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; }
+.event-ranking-card h3 { margin: 0 0 .35rem; }
+.event-ranking-card > p { margin: 0 0 .9rem; }
+.event-ranking-card .table-container { overflow-x: auto; }
