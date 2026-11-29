@@ -65,7 +65,8 @@ export async function fetchGames() {
         winning_team: game.winning_team,
         game_mode: game.game_mode,
         story_teller: game.story_teller,
-        modifiers: game.modifiers || null
+        modifiers: game.modifiers || null,
+        summary: game.summary || ''
     }));
 }
 
@@ -335,6 +336,26 @@ export async function deleteGame(gameId, code) {
         console.error('Error deleting game:', error);
         throw error;
     }
+}
+
+
+/** Save or update the narrative summary for a game. */
+export async function updateGameSummary(gameId, summary, code) {
+    if (IS_DEMO) throw new Error('Demo mode: Configure Supabase in site-config.js to save summaries.');
+    const level = await validateAccessCodeWithLevel(code);
+    if (level !== 'edit') throw new Error('Edit access required. Use the edit code.');
+    await initSupabase();
+    const { data, error } = await supabase
+        .from('games')
+        .update({ summary: summary.trim() || null })
+        .eq('game_id', gameId)
+        .select('game_id, summary')
+        .single();
+    if (error) {
+        console.error('Error saving game summary:', error);
+        throw error;
+    }
+    return data;
 }
 
 // ==========================================

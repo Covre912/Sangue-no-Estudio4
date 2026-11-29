@@ -14,6 +14,7 @@ CREATE TABLE games (
     game_mode TEXT,
     story_teller TEXT,
     modifiers JSONB DEFAULT NULL,
+    summary TEXT,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
