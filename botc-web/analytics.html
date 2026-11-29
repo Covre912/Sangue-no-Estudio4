@@ -134,6 +134,7 @@
                 <button class="tab-btn" data-tab="modifiers">Modifiers</button>
                 <button class="tab-btn" data-tab="game-size">Game Size</button>
                 <button class="tab-btn" data-tab="storytellers">Storytellers</button>
+                <button class="tab-btn" data-tab="streaks">Streaks</button>
             </div>
 
             <!-- Scripts Tab -->
@@ -527,6 +528,29 @@
                         <tbody id="storytellers-body">
                         </tbody>
                     </table>
+                </div>
+            </div>
+
+            <!-- Streaks Tab -->
+            <div id="streaks-tab" class="tab-content">
+                <div class="streak-rankings">
+            
+                    <div class="streak-card win-streak">
+                        <h3>Longest Winning Streak</h3>
+                        <p class="streak-description">
+                            Players with the most consecutive victories
+                        </p>
+                        <div id="win-streak-leaders"></div>
+                    </div>
+            
+                    <div class="streak-card lose-streak">
+                        <h3>Longest Losing Streak</h3>
+                        <p class="streak-description">
+                            Players with the most consecutive defeats
+                        </p>
+                        <div id="lose-streak-leaders"></div>
+                    </div>
+            
                 </div>
             </div>
         </div>
