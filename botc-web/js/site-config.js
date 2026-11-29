@@ -12,15 +12,15 @@ const SITE_CONFIG = {
     // Get these from: Supabase Dashboard > Settings > API
     // Leave as-is to use demo mode with sample data.
 
-    supabaseUrl: 'YOUR_SUPABASE_URL',           // e.g., 'https://abcdefgh.supabase.co'
-    supabaseAnonKey: 'YOUR_SUPABASE_ANON_KEY',   // The "anon public" key
+    supabaseUrl: 'https://vyxxflaiclovljrltkum.supabase.co',// e.g., 'https://abcdefgh.supabase.co'
+    supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ5eHhmbGFpY2xvdmxqcmx0a3VtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4MjM0MzYsImV4cCI6MjExMTM5OTQzNn0.PZ4V-_zBG9n2GeLNIe1dPK-dph7Qu8ZZOuwK8Yc_FbM',   // The "anon public" key
 
     // ==========================================
     // OPTIONAL: Customize Your Site
     // ==========================================
 
     // Community name shown in the header
-    communityName: 'Blood on the Clocktower',
+    communityName: 'Sangue no Estudio 4',
 
     // Minimum games a player needs to appear on the leaderboard
     minGamesForLeaderboard: 1,
