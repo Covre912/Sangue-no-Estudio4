@@ -13,7 +13,8 @@ import {
     analyzeHeadToHead,
     calculateCharacterElo,
     getCharacterScriptBreakdown,
-    calculatePlayerStreaks
+    calculatePlayerStreaks,
+    calculateStreakRankings
 } from './analytics.js';
 
 // ==========================================
@@ -92,6 +93,7 @@ async function loadData() {
     updateModifiersTab();
     updateGameSizeTab();
     updateStorytellersTab();
+    updateStreakRankings();
 }
 
 /**
@@ -353,6 +355,70 @@ function updateSummary() {
     document.getElementById('summary-games').textContent = `${summary.totalGames} games`;
     document.getElementById('summary-good').textContent = `Good: ${summary.goodPct}%`;
     document.getElementById('summary-evil').textContent = `Evil: ${summary.evilPct}%`;
+}
+
+/**
+ * Display the all-time winning and losing streak leaders.
+ */
+function updateStreakRankings() {
+    const rankings = calculateStreakRankings(allGames);
+
+    const winContainer = document.getElementById('win-streak-leaders');
+    const loseContainer = document.getElementById('lose-streak-leaders');
+
+    function renderLeaders(container, leaders, streakLength, type) {
+        container.innerHTML = '';
+
+        if (leaders.length === 0) {
+            container.textContent = 'No data available.';
+            return;
+        }
+
+        const table = document.createElement('table');
+        table.className = 'analytics-table';
+
+        const thead = document.createElement('thead');
+        thead.innerHTML = `
+            <tr>
+                <th>Player</th>
+                <th>Consecutive ${type === 'win' ? 'Wins' : 'Losses'}</th>
+            </tr>
+        `;
+
+        const tbody = document.createElement('tbody');
+
+        leaders.forEach(player => {
+            const row = document.createElement('tr');
+
+            const nameCell = document.createElement('td');
+            nameCell.textContent = player.name.replace(/_/g, ' ');
+
+            const streakCell = document.createElement('td');
+            streakCell.textContent = streakLength;
+
+            row.appendChild(nameCell);
+            row.appendChild(streakCell);
+            tbody.appendChild(row);
+        });
+
+        table.appendChild(thead);
+        table.appendChild(tbody);
+        container.appendChild(table);
+    }
+
+    renderLeaders(
+        winContainer,
+        rankings.winLeaders,
+        rankings.bestWinStreak,
+        'win'
+    );
+
+    renderLeaders(
+        loseContainer,
+        rankings.loseLeaders,
+        rankings.bestLoseStreak,
+        'loss'
+    );
 }
 
 // ==========================================
