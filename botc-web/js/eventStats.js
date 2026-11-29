@@ -114,7 +114,7 @@ function updatePlayerPanel() {
   }
 
   grid.innerHTML = [
-    ['Successful executions', s.executions],,
+    ['Deaths by execution', s.executions],,
     ['Deaths by Demon', s.demonDeaths],
     ['Other deaths', s.otherDeaths],
     ['Total recorded deaths', s.deaths],
