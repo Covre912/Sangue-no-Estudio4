@@ -1034,3 +1034,68 @@ export function getCharacterScriptBreakdown(games, characterName) {
         players: sortedPlayers
     };
 }
+
+
+/**
+ * Calculate a player's overall win/loss streaks.
+ * Uses all recorded games, regardless of active analytics filters.
+ *
+ * @param {Array} games - All recorded games
+ * @param {string} playerName - Player name
+ * @returns {Object} Current and maximum streaks
+ */
+export function calculatePlayerStreaks(games, playerName) {
+    const normalizedPlayerName = normalizeName(playerName);
+
+    const playerGames = games
+        .filter(game =>
+            (game.players || []).some(
+                p => normalizeName(p.name) === normalizedPlayerName
+            )
+        )
+        .sort((a, b) => Number(a.game_id) - Number(b.game_id));
+
+    let currentType = null;
+    let currentLength = 0;
+
+    let maxWins = 0;
+    let maxLosses = 0;
+
+    for (const game of playerGames) {
+        const player = game.players.find(
+            p => normalizeName(p.name) === normalizedPlayerName
+        );
+
+        // Ignore incomplete or invalid team information.
+        if (
+            !player ||
+            !['Good', 'Evil'].includes(player.team) ||
+            !['Good', 'Evil'].includes(game.winning_team)
+        ) {
+            continue;
+        }
+
+        const result =
+            player.team === game.winning_team ? 'win' : 'loss';
+
+        if (result === currentType) {
+            currentLength++;
+        } else {
+            currentType = result;
+            currentLength = 1;
+        }
+
+        if (result === 'win') {
+            maxWins = Math.max(maxWins, currentLength);
+        } else {
+            maxLosses = Math.max(maxLosses, currentLength);
+        }
+    }
+
+    return {
+        currentType,
+        currentLength,
+        maxWins,
+        maxLosses
+    };
+}
