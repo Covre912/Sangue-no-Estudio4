@@ -1,0 +1,18 @@
+PATCH — EVENTOS POR PARTIDA (Blood on the Clocktower)
+
+Este pacote contém os arquivos para adicionar o registro manual de eventos ao Game Archive.
+Ele foi montado a partir dos arquivos atualmente publicados no repositório felps314/Sangue-no-Estudio4 e preserva o fluxo existente de resumos.
+
+1. No Supabase, abra SQL Editor e execute setup/game-events.sql.
+2. No GitHub, substitua botc-web/js/gameHistory.js pelo arquivo deste pacote.
+3. Adicione botc-web/js/gameEvents.js no mesmo diretório.
+4. Faça commit e aguarde o GitHub Pages publicar.
+5. Abra o Game Archive, faça Ctrl+Shift+R e clique em Enter edit code.
+6. Use o código de edição. Cada partida terá o botão Add event.
+
+Tipos de evento:
+- Successful execution: execução que efetivamente matou o jogador.
+- Other death: morte por Demônio, habilidade ou outra causa.
+- Resurrection: ressurreição, registrada separadamente.
+
+Observação: este primeiro módulo registra e lista eventos. As estatísticas agregadas e a retrospectiva anual serão uma etapa seguinte. Para editar um evento já salvo, exclua-o e registre novamente.
